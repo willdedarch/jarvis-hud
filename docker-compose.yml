@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  jarvis-hud:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jarvis-hud
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Servico de desenvolvimento (opcional)
+  jarvis-hud-dev:
+    image: node:18-alpine
+    container_name: jarvis-hud-dev
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    profiles:
+      - dev
+    environment:
+      - NODE_ENV=development

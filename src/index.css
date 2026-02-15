@@ -1,0 +1,486 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset e estilos base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: #020617;
+  color: rgba(224, 242, 254, 0.92);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fonte futurística para títulos */
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* ============================================
+   EFEITOS VISUAIS JARVIS
+   ============================================ */
+
+/* Glow Effect Principal */
+.glow {
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.5),
+    0 0 40px rgba(56, 189, 248, 0.3),
+    0 0 60px rgba(56, 189, 248, 0.1);
+}
+
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(56, 189, 248, 0.8),
+    0 0 20px rgba(56, 189, 248, 0.6),
+    0 0 40px rgba(56, 189, 248, 0.4);
+}
+
+/* Scanlines Overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(56, 189, 248, 0.03) 2px,
+    rgba(56, 189, 248, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Grid Holografico */
+.holographic-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Efeito de Vidro (Glassmorphism) */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.glass-light {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(56, 189, 248, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* ============================================
+   ANIMACOES CSS CUSTOMIZADAS
+   ============================================ */
+
+/* Animacao de Typing */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #38bdf8; }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #38bdf8;
+  animation:
+    typing 2s steps(7, end),
+    blink-caret 0.75s step-end infinite;
+}
+
+/* Animacao de Particulas Subindo */
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+.particle {
+  animation: float-up linear infinite;
+}
+
+/* Animacao de Pulse no Glow */
+@keyframes pulse-glow-intense {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(56, 189, 248, 0.5),
+      0 0 40px rgba(56, 189, 248, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(56, 189, 248, 0.8),
+      0 0 80px rgba(56, 189, 248, 0.5),
+      0 0 120px rgba(56, 189, 248, 0.3);
+  }
+}
+
+.animate-pulse-glow-intense {
+  animation: pulse-glow-intense 2s ease-in-out infinite;
+}
+
+/* Animacao de Scan Horizontal */
+@keyframes scan-horizontal {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.8),
+    transparent
+  );
+  animation: scan-horizontal 4s linear infinite;
+}
+
+/* Animacao de Ondas Expandindo */
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-wave {
+  animation: ripple-expand 3s ease-out infinite;
+}
+
+/* Animacao de Rotacao para Spinners */
+@keyframes spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-cw {
+  animation: spin-cw 8s linear infinite;
+}
+
+.animate-spin-ccw {
+  animation: spin-ccw 6s linear infinite;
+}
+
+/* Animacao de Barra de Progresso */
+@keyframes progress-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.3) 0%,
+    rgba(56, 189, 248, 0.8) 50%,
+    rgba(56, 189, 248, 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 2s linear infinite;
+}
+
+/* Animacao de Dashed Border Girando */
+@keyframes rotate-dashed {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rotate-dashed-border {
+  animation: rotate-dashed 10s linear infinite;
+}
+
+/* Animacao de Fade In */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* Animacao de Slide In */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.5s ease-out forwards;
+}
+
+/* Animacao de Bounce Sutil */
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+/* Animacao de Orbe Flutuante */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(10px, -10px) scale(1.05);
+  }
+  50% {
+    transform: translate(0, -20px) scale(1);
+  }
+  75% {
+    transform: translate(-10px, -10px) scale(0.95);
+  }
+}
+
+.animate-orb-float {
+  animation: orb-float 6s ease-in-out infinite;
+}
+
+/* Animacao de Waveform de Voz */
+@keyframes voice-bar {
+  0%, 100% {
+    height: 10px;
+  }
+  50% {
+    height: 40px;
+  }
+}
+
+.voice-bar {
+  animation: voice-bar 0.5s ease-in-out infinite;
+}
+
+/* Animacao de Gradient Animado */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-animated {
+  background: linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.1),
+    rgba(34, 211, 238, 0.1),
+    rgba(56, 189, 248, 0.2),
+    rgba(34, 211, 238, 0.2)
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* ============================================
+   COMPONENTES UI REUTILIZAVEIS
+   ============================================ */
+
+/* Botao Futuristico */
+.btn-jarvis {
+  @apply relative px-8 py-3 font-orbitron text-sm uppercase tracking-widest;
+  @apply bg-transparent border border-jarvis-primary/50 rounded;
+  @apply text-jarvis-primary transition-all duration-300;
+  @apply hover:border-jarvis-primary hover:bg-jarvis-primary/10;
+  @apply hover:shadow-glow active:scale-95;
+}
+
+.btn-jarvis::before {
+  content: '';
+  @apply absolute inset-0 rounded opacity-0 transition-opacity duration-300;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.2) 0%, transparent 70%);
+}
+
+.btn-jarvis:hover::before {
+  @apply opacity-100;
+}
+
+/* Card com Efeito de Vidro */
+.card-jarvis {
+  @apply glass rounded-lg p-6;
+  @apply border border-jarvis-primary/20;
+  @apply transition-all duration-300;
+}
+
+.card-jarvis:hover {
+  @apply border-jarvis-primary/40 shadow-glow;
+}
+
+/* Input Futuristico */
+.input-jarvis {
+  @apply w-full px-4 py-3 rounded;
+  @apply bg-jarvis-bg/50 border border-jarvis-primary/30;
+  @apply text-jarvis-text placeholder-jarvis-primary/50;
+  @apply focus:outline-none focus:border-jarvis-primary focus:shadow-glow;
+  @apply transition-all duration-300;
+}
+
+/* Divisor Holografico */
+.divider-jarvis {
+  @apply h-px w-full;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.5),
+    transparent
+  );
+}
+
+/* Badge de Status */
+.status-badge {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs;
+  @apply bg-jarvis-primary/10 border border-jarvis-primary/30;
+}
+
+.status-badge::before {
+  content: '';
+  @apply w-2 h-2 rounded-full bg-jarvis-primary animate-pulse;
+}
+
+/* ============================================
+   UTILIDADES EXTRAS
+   ============================================ */
+
+/* Esconder scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Texto com Gradiente */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #38bdf8 0%, #22d3ee 50%, #38bdf8 100%);
+}
+
+/* Borda Animada */
+.animated-border {
+  position: relative;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 0deg, #38bdf8, #22d3ee, #38bdf8);
+  border-radius: inherit;
+  z-index: -1;
+  animation: rotate-dashed 4s linear infinite;
+}
+
+.animated-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #020617;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* Cursor Customizado (opcional) */
+.cursor-glow {
+  cursor: none;
+}
+
+/* Selecao de Texto */
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
+}

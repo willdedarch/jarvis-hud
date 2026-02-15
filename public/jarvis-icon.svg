@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow-filter">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="#020617" stroke="url(#glow)" stroke-width="2"/>
+
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.6"/>
+
+  <!-- Inner ring -->
+  <circle cx="50" cy="50" r="32" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4"/>
+
+  <!-- J letter -->
+  <text x="50" y="62"
+        font-family="Orbitron, sans-serif"
+        font-size="36"
+        font-weight="bold"
+        fill="url(#glow)"
+        text-anchor="middle"
+        filter="url(#glow-filter)">J</text>
+
+  <!-- Accent dots -->
+  <circle cx="50" cy="18" r="2" fill="#38bdf8"/>
+  <circle cx="50" cy="82" r="2" fill="#38bdf8"/>
+  <circle cx="18" cy="50" r="2" fill="#38bdf8"/>
+  <circle cx="82" cy="50" r="2" fill="#38bdf8"/>
+</svg>
